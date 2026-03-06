@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Lista de artículos</title>
+</head>
+
+<body>
+
+<h1>Catálogo de artículos</h1>
+
+<a href="/articulos/nuevo">Crear nuevo artículo</a>
+<br>
+<a href="/cesta/ver">Ver cesta</a>
+
+<br><br>
+
+<table border="1">
+
+    <tr>
+        <th>Código</th>
+        <th>Nombre</th>
+        <th>Precio</th>
+        <th>Acción</th>
+    </tr>
+
+    <tr th:each="articulo : ${articulos}">
+
+        <td th:text="${articulo.codigo}"></td>
+        <td th:text="${articulo.nombre}"></td>
+        <td th:text="${articulo.precio}"></td>
+
+        <td>
+
+            <form th:action="@{/cesta/agregar}" method="post">
+
+                <input type="hidden"
+                       name="codigo"
+                       th:value="${articulo.codigo}">
+
+                <input type="number"
+                       name="cantidad"
+                       value="1"
+                       min="1">
+
+                <button type="submit">
+                    Agregar a cesta
+                </button>
+
+            </form>
+
+        </td>
+
+    </tr>
+
+</table>
+
+</body>
+</html>

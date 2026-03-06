@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Venta realizada</title>
+</head>
+
+<body>
+
+<h1>Venta realizada correctamente</h1>
+
+<p>
+    Número de venta:
+    <span th:text="${venta.id}"></span>
+</p>
+
+<p>
+    Total pagado:
+    <span th:text="${venta.total}"></span>
+</p>
+
+<br>
+
+<a href="/articulos/lista">
+    Volver al catálogo
+</a>
+
+</body>
+</html>

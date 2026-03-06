@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Cesta</title>
+</head>
+
+<body>
+
+<h1>Cesta de compra</h1>
+
+<a href="/articulos/lista">Seguir comprando</a>
+
+<br><br>
+
+<table border="1">
+
+    <tr>
+        <th>Código</th>
+        <th>Nombre</th>
+        <th>Precio</th>
+        <th>Cantidad</th>
+    </tr>
+
+    <tr th:each="l : ${lineas}">
+
+        <td th:text="${l.codigo}"></td>
+
+        <td th:text="${l.nombre}"></td>
+
+        <td th:text="${l.precio}"></td>
+
+        <td th:text="${l.cantidad}"></td>
+
+    </tr>
+
+</table>
+
+<br>
+
+<h3>Total: <span th:text="${total}"></span></h3>
+
+<br>
+
+<form th:action="@{/venta/confirmar}" method="post">
+    <button type="submit">
+        Confirmar compra
+    </button>
+</form>
+
+</body>
+</html>
